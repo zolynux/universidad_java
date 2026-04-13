@@ -161,3 +161,147 @@ System.out.println(edades.get("Marta"));
 Java es un lenguaje robusto, con una curva de aprendizaje razonable y aplicable a desarrollo web, móvil (Android), escritorio, sistemas embebidos y grandes sistemas empresariales. Con lo visto aquí ya puedes empezar a escribir tus primeros programas. Los siguientes pasos incluyen profundizar en herencia, interfaces, genéricos, streams, manejo de archivos y bases de datos.
 
 ---
+
+## Variables en Java
+
+En Java, una variable es un contenedor que almacena un valor mientras el programa se ejecuta. Cada variable tiene un **tipo** (primitivo o referencia), un **nombre** (identificador) y un **valor**.
+
+## Declaración e inicialización
+
+Para declarar una variable se especifica primero el tipo y luego el nombre:
+
+```java
+int edad;           // declaración
+edad = 25;          // inicialización (asignación)
+double precio = 19.99;  // declaración + inicialización
+```
+
+Se pueden declarar varias del mismo tipo en una línea:
+
+```java
+int a, b, c;
+a = 1;
+b = 2;
+c = 3;
+```
+
+## Tipos de variables en Java
+
+### 1. Variables primitivas
+Almacenan valores simples. Hay 8 tipos primitivos:
+
+| Tipo      | Tamaño  | Rango / valores                           | Ejemplo                      |
+| --------- | ------- | ----------------------------------------- | ---------------------------- |
+| `byte`    | 8 bits  | -128 a 127                                | `byte nivel = 10;`           |
+| `short`   | 16 bits | -32,768 a 32,767                          | `short distancia = 1000;`    |
+| `int`     | 32 bits | -2³¹ a 2³¹-1 (aprox ±2 mil M)             | `int poblacion = 70000;`     |
+| `long`    | 64 bits | -2⁶³ a 2⁶³-1                              | `long estrellas = 100_000L;` |
+| `float`   | 32 bits | decimales, precisión simple               | `float pi = 3.14f;`          |
+| `double`  | 64 bits | decimales, precisión doble                | `double saldo = 45.99;`      |
+| `char`    | 16 bits | un carácter Unicode ('' comillas simples) | `char letra = 'A';`          |
+| `boolean` | 1 bit   | `true` o `false`                          | `boolean esMayor = true;`    |
+
+**Nota**: `long` necesita `L` al final, `float` necesita `f`.
+
+### 2. Variables de tipo referencia (objetos)
+Almacenan la dirección de memoria (referencia) a un objeto creado con `new` o mediante literales especiales.
+
+```java
+String nombre = "Ana";          // String es una clase
+Persona persona = new Persona(); // variable referencia a objeto
+int[] numeros = {1, 2, 3};      // array (también objeto)
+```
+
+## Ámbito (scope) de las variables
+
+- **Variables locales**: se declaran dentro de un método, constructor o bloque `{}`. Solo existen dentro de ese bloque. Deben inicializarse antes de usarse.
+
+```java
+public void miMetodo() {
+    int x = 5;          // variable local
+    if (x > 0) {
+        int y = 10;     // y solo vive dentro del if
+    }
+    // y no es accesible aquí
+}
+```
+
+- **Variables de instancia (atributos)**: se declaran dentro de la clase pero fuera de cualquier método. Cada objeto tiene su copia. Tienen valor por defecto (0, false, null).
+
+```java
+public class Coche {
+    String modelo;   // variable de instancia (null por defecto)
+    int año;         // 0 por defecto
+}
+```
+
+- **Variables de clase (estáticas)**: se declaran con `static`. Pertenecen a la clase, no a los objetos. Se comparten entre todas las instancias.
+
+```java
+public class Contador {
+    static int total = 0;   // variable de clase
+}
+```
+
+## Constantes (variables inmutables)
+
+Se usa `final` para que el valor no pueda cambiar:
+
+```java
+final double PI = 3.1415926535;
+// PI = 3.14;  // ERROR: no se puede reasignar
+```
+
+Por convención, las constantes se nombran en **MAYÚSCULAS** con guiones bajos.
+
+## Nombres de variables (identificadores)
+
+- Pueden contener letras, dígitos, `_` y `$` (evitar `$` por convención).
+- No pueden comenzar con dígito.
+- Sensibles a mayúsculas: `miVar` ≠ `mivar`.
+- Convención: **camelCase** para variables (comienza con minúscula, cada palabra interna con mayúscula): `precioTotal`, `nombreCompleto`.
+- No usar palabras reservadas de Java (`int`, `class`, `static`, `public`, etc.).
+
+## Ejemplo completo
+
+```java
+public class EjemploVariables {
+    static int contadorGlobal = 0;          // variable de clase
+    String mensaje = "Hola";               // variable de instancia
+
+    public void mostrar() {
+        int numero = 42;                    // variable local
+        System.out.println(numero);
+        System.out.println(mensaje);
+        System.out.println(contadorGlobal);
+    }
+
+    public static void main(String[] args) {
+        EjemploVariables obj = new EjemploVariables();
+        obj.mostrar();
+
+        // Variables locales en main
+        double temperatura = 22.5;
+        boolean encendido = true;
+    }
+}
+```
+
+## Conversión entre tipos (casting)
+
+- **Automático** (widening): de tipo más pequeño a más grande sin pérdida (ej. `int` → `double`).
+- **Explícito** (narrowing): de tipo más grande a más pequeño, se debe hacer cast y puede perder datos.
+
+```java
+double d = 100.5;
+int i = (int) d;        // i = 100 (pierde decimal)
+```
+
+## Buenas prácticas
+
+- Inicializa siempre las variables locales antes de usarlas.
+- Usa nombres descriptivos (`salarioBruto` en lugar de `sb`).
+- Prefiere `final` para valores que no cambian.
+- Declara las variables en el ámbito más reducido posible (cerca de donde se usan).
+
+Con estos conceptos ya puedes manejar variables en Java de forma efectiva. Practica creando pequeños programas que declaren, asignen y operen con distintos tipos.
